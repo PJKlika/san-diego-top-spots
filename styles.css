@@ -1,0 +1,215 @@
+:root { --page-bg: #F8FAFC; } /* or #ffffff if you want white */
+body  { background: var(--page-bg); }
+
+
+/* Animated gradient for H1 */
+    
+   @property --grad-1 {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: hsl(98 100% 62%);
+  }
+  @property --grad-2 {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: hsl(204 100% 59%);
+  }
+  @keyframes h1-gradient {
+    to {
+      --grad-1: hsl(210 100% 59%);
+      --grad-2: hsl(310 100% 59%);
+    }
+  }
+  
+  /* Base: page doesn't scroll; only the table pane scrolls */
+  html, body { height: 100%; margin: 0; }
+  body { overflow: hidden;font-family: "Lexend", sans-serif; }
+  
+  /* GRID: 2 cols, 2 rows (row1 = header, row2 = content) */
+  .top-grid{
+    height: 65vh; /* smaller overall row height */
+    display: grid;
+    grid-template-columns: minmax(280px, 520px) 1fr; /* narrower left pane */
+    grid-template-rows: auto 1fr;                   /* header + content row */
+    gap: 16px;                                      /* tighter gap */
+    padding: 12px;                                  /* tighter padding */
+    box-sizing: border-box;
+    min-height: 0;
+  }
+  
+  /* Row 1: header (spans full width now) */
+  .left-header  { grid-column: 1 / -1; grid-row: 1; }
+  .right-header { display: none; } /* not needed when header spans */
+  
+  /* Header styles (animated gradient text) */
+  .left-header h1{
+    text-align: center;
+    margin: 0 0 8px 0;
+    padding: 0;
+    font-size: 40px;
+  
+    /* fallback solid color (older browsers) */
+    color: rgb(55,122,8);
+  
+    /* gradient text (modern) */
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2));
+    background: linear-gradient(to right in oklch, var(--grad-1), var(--grad-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+  
+    /* animate the gradient variables */
+    animation: h1-gradient 2.5s linear infinite alternate;
+  
+    /* soft glow for readability */
+    text-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+  
+  /* Row 2: table scroll (left) + map (right) – SAME HEIGHT */
+  .table-scroll{
+    grid-column: 1; grid-row: 2;
+    overflow: auto;           /* the only scrolling area */
+    min-height: 0;
+    border: 1px solid #E2E8F0;   /* slate-200 */
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,.06);
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+  }
+.table-scroll::-webkit-scrollbar{ width: 10px; height: 10px; }
+.table-scroll::-webkit-scrollbar-track{ background: #F1F5F9; border-radius: 10px; }
+.table-scroll::-webkit-scrollbar-thumb{ background: #C7D2FE; border-radius: 10px; }
+.table-scroll::-webkit-scrollbar-thumb:hover{ background: #A5B4FC; }
+
+  .map-wrap{
+    grid-column: 2; grid-row: 2;
+    min-height: 0;
+  }
+  #map{
+    width: 100%;
+    height: 100%;              /* matches .table-scroll height exactly */
+    border-radius: 8px;
+    display: block;
+  }
+  
+  /* Table styles (smaller fonts/padding) */
+  #top-spots{
+    width: 100%;
+    border-collapse: separate;   
+    border-spacing: 0;
+    table-layout: fixed;         /* consistent column widths */
+    font-size: 0.95rem;      /* slightly smaller */
+  }
+  #top-spots th, #top-spots td{
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #EEF2F7;
+    vertical-align: top;
+  }
+  #top-spots thead th{
+    position: sticky; top: 0;
+    background: #f2f2f2; color: #333; z-index: 1;
+  }
+  #top-spots th:nth-child(1), #top-spots td:nth-child(1){ width: 28%; }
+  #top-spots th:nth-child(3), #top-spots td:nth-child(3){ width: 160px; }
+  
+  #top-spots thead th{
+    position: sticky; top: 0; z-index: 2;
+    padding: 10px 14px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    background: #F1F5F9; /* or your blue gradient */
+    border-bottom: 1px solid #E2E8F0;
+  }
+/* animated gradient TEXT inside the header cell */
+#top-spots thead th .th-grad{
+    background: linear-gradient(to right, var(--grad-1), var(--grad-2));
+    background: linear-gradient(to right in oklch, var(--grad-1), var(--grad-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+    animation: h1-gradient 2.5s linear infinite alternate;
+    text-shadow: 0 1px 6px rgba(0,0,0,.12);
+    text-transform: uppercase;      /* optional: match your header style */
+    font-size: 0.85rem;             /* tweak as you like */
+  }
+
+  #top-spots tbody tr:nth-child(even) td{ background: #F8FAFC; }   /* slate-50 */
+#top-spots tbody tr:hover td{ background: #EFF6FF; }  
+  /* Full-width banner with VERTICAL stripes (shorter) */
+
+  #top-spots td a{
+    display: inline-flex;
+    align-items: center;
+    gap: .5ch;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #EFF6FF;       /* blue-50 */
+    border: 1px solid #93C5FD; /* blue-300 */
+    color: #1D4ED8;            /* blue-700 */
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,.6);
+    transition: background .2s, border-color .2s, color .2s, transform .05s, box-shadow .2s;
+  }
+  #top-spots td a::before{
+    content: "📍";
+    font-size: 1rem;
+    line-height: 1;
+  }
+  #top-spots td a:hover{
+    background: #DBEAFE;       /* blue-100 */
+    border-color: #60A5FA;     /* blue-400 */
+  }
+  #top-spots td a:active{
+    transform: translateY(1px);
+  }
+  #top-spots td a:focus-visible{
+    outline: 2px solid #60A5FA;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #60A5FA;
+  }
+
+  .gallery-vert{
+    padding-top: 1%;
+    padding-bottom: 1%;
+    --banner-h: 160px;        
+    width: 100%;
+    height: var(--banner-h);
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    overflow: hidden;
+    border-radius: 12px;
+
+    
+    
+  }
+
+  .gallery-vert .stripe{
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--img) center / cover no-repeat;
+    filter: saturate(.95) brightness(.95);
+    transition: flex .25s ease, filter .2s ease;
+    border-radius: 6px;
+    
+  }
+  .gallery-vert:hover .stripe{ flex: .7 1 0; filter: brightness(.85); }
+  .gallery-vert .stripe:hover{ flex: 2.2 1 0; filter: none; }
+  
+  /* Mobile: stack and allow normal page scrolling */
+  @media (max-width: 800px){
+    body { overflow: auto; }
+    .top-grid{
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      height: auto;
+    }
+    .map-wrap{ height: 45vh; }  
+  }
+
+  
